@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Campus Cashbook</title>
+  <style>
+    :root {
+      --ink: #102027;
+      --muted: #607178;
+      --paper: #fbfcfb;
+      --line: rgba(16, 32, 39, 0.12);
+      --green: #06d6a0;
+      --blue: #118ab2;
+      --pink: #ef476f;
+      --yellow: #ffd166;
+      --orange: #f77f00;
+      --shadow: 0 18px 45px rgba(16, 32, 39, 0.10);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top left, rgba(6, 214, 160, 0.22), transparent 30rem),
+        linear-gradient(135deg, #f8fafc 0%, #eef6f4 48%, #fff7e8 100%);
+      min-height: 100vh;
+    }
+
+    button,
+    input,
+    select {
+      font: inherit;
+    }
+
+    button {
+      border: 0;
+      cursor: pointer;
+    }
+
+    .app {
+      display: grid;
+      grid-template-columns: 330px minmax(0, 1fr);
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      background: #102027;
+      color: #f8fafc;
+      padding: 24px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .brand-mark {
+      width: 48px;
+      height: 48px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, var(--green), var(--yellow));
+      color: var(--ink);
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+    }
+
+    .brand h1 {
+      font-size: 1.28rem;
+      margin: 0;
+      line-height: 1;
+    }
+
+    .brand p {
+      margin: 4px 0 0;
+      color: rgba(248, 250, 252, 0.68);
+      font-size: 0.86rem;
+    }
+
+    .field {
+      display: grid;
+      gap: 7px;
+      margin-bottom: 14px;
+    }
+
+    label {
+      color: rgba(248, 250, 252, 0.78);
+      font-size: 0.82rem;
+      font-weight: 750;
+      text-transform: uppercase;
+      letter-spacing: 0.04rem;
+    }
+
+    input,
+    select {
+      width: 100%;
+      border: 1px solid rgba(248, 250, 252, 0.16);
+      background: rgba(255, 255, 255, 0.08);
+      color: #f8fafc;
+      border-radius: 8px;
+      padding: 12px;
+      outline: none;
+    }
+
+    input:focus,
+    select:focus {
+      border-color: var(--green);
+      box-shadow: 0 0 0 3px rgba(6, 214, 160, 0.16);
+    }
+
+    option {
+      color: var(--ink);
+      background: #ffffff;
+    }
+
+    .primary-btn {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 8px;
+      background: var(--green);
+      color: var(--ink);
+      font-weight: 900;
+      margin-top: 6px;
+    }
+
+    .ghost-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .ghost-btn,
+    .file-label {
+      text-align: center;
+      padding: 11px 10px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.09);
+      color: #f8fafc;
+      font-weight: 800;
+      font-size: 0.88rem;
+    }
+
+    .file-label input {
+      display: none;
+    }
+
+    .side-note {
+      margin-top: 18px;
+      color: rgba(248, 250, 252, 0.62);
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+
+    main {
+      padding: 28px;
+      overflow: hidden;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: end;
+      gap: 20px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .hero h2 {
+      font-size: clamp(2.2rem, 6vw, 5.2rem);
+      line-height: 0.92;
+      margin: 0;
+      letter-spacing: 0;
+    }
+
+    .hero p {
+      max-width: 720px;
+      color: #41545c;
+      font-size: 1.04rem;
+      line-height: 1.55;
+      margin: 12px 0 0;
+    }
+
+    .month-box {
+      display: grid;
+      gap: 8px;
+      min-width: 210px;
+    }
+
+    .month-box label {
+      color: #52636a;
+    }
+
+    .month-box input {
+      background: rgba(255, 255, 255, 0.72);
+      color: var(--ink);
+      border-color: var(--line);
+    }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin: 20px 0 14px;
+    }
+
+    .metric {
+      background: rgba(255, 255, 255, 0.82);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+      min-height: 122px;
+    }
+
+    .metric span {
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 850;
+      letter-spacing: 0.05rem;
+      text-transform: uppercase;
+    }
+
+    .metric strong {
+      display: block;
+      margin-top: 8px;
+      font-size: clamp(1.35rem, 3vw, 2rem);
+      line-height: 1.1;
+    }
+
+    .metric small {
+      display: block;
+      margin-top: 7px;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .insight {
+      border-radius: 8px;
+      background: #102027;
+      color: #f8fafc;
+      padding: 15px 17px;
+      font-weight: 760;
+      margin-bottom: 16px;
+    }
+
+    .budget-track {
+      height: 12px;
+      border-radius: 999px;
+      background: rgba(16, 32, 39, 0.1);
+      overflow: hidden;
+      margin: 0 0 18px;
+    }
+
+    .budget-fill {
+      height: 100%;
+      width: 0;
+      background: linear-gradient(90deg, var(--green), var(--yellow), var(--pink));
+      transition: width 0.25s ease;
+    }
+
+    .charts {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .panel {
+      background: rgba(255, 255, 255, 0.82);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .panel h3 {
+      margin: 0 0 12px;
+      font-size: 1rem;
+    }
+
+    canvas {
+      width: 100%;
+      height: 300px;
+      display: block;
+    }
+
+    .bottom-grid {
+      display: grid;
+      grid-template-columns: 0.8fr 1.2fr;
+      gap: 16px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+
+    th,
+    td {
+      text-align: left;
+      padding: 11px 8px;
+      border-bottom: 1px solid rgba(16, 32, 39, 0.09);
+      vertical-align: top;
+    }
+
+    th {
+      color: var(--muted);
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04rem;
+    }
+
+    .category-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-weight: 850;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 99px;
+      display: inline-block;
+    }
+
+    .empty {
+      border: 1px dashed rgba(16, 32, 39, 0.2);
+      border-radius: 8px;
+      padding: 24px;
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.45);
+    }
+
+    .danger {
+      background: rgba(239, 71, 111, 0.15);
+      color: #8a1231;
+    }
+
+    .delete-btn {
+      background: rgba(239, 71, 111, 0.12);
+      color: #8a1231;
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-weight: 850;
+    }
+
+    @media (max-width: 1000px) {
+      .app {
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar {
+        position: static;
+        height: auto;
+      }
+
+      .hero,
+      .charts,
+      .bottom-grid,
+      .metrics {
+        grid-template-columns: 1fr;
+      }
+
+      main {
+        padding: 20px;
+      }
+
+      .month-box {
+        min-width: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">CC</div>
+        <div>
+          <h1>Campus Cashbook</h1>
+          <p>Offline student budget lab</p>
+        </div>
+      </div>
+
+      <form id="expenseForm">
+        <div class="field">
+          <label for="date">Date</label>
+          <input id="date" type="date" required>
+        </div>
+
+        <div class="field">
+          <label for="category">Category</label>
+          <select id="category" required>
+            <option>Food</option>
+            <option>Transport</option>
+            <option>Books</option>
+            <option>Rent</option>
+            <option>Entertainment</option>
+            <option>Health</option>
+            <option>Shopping</option>
+            <option>Other</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="amount">Amount</label>
+          <input id="amount" type="number" min="1" step="1" placeholder="120" required>
+        </div>
+
+        <div class="field">
+          <label for="mode">Payment Mode</label>
+          <select id="mode">
+            <option>UPI</option>
+            <option>Cash</option>
+            <option>Card</option>
+            <option>Net banking</option>
+            <option>Borrowed</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="note">Note</label>
+          <input id="note" type="text" placeholder="chai, metro pass, printout">
+        </div>
+
+        <button class="primary-btn" type="submit">Log Expense</button>
+      </form>
+
+      <div class="ghost-row">
+        <button class="ghost-btn" id="exportBtn" type="button">Export CSV</button>
+        <label class="file-label" for="importFile">Import
+          <input id="importFile" type="file" accept=".json,.csv">
+        </label>
+      </div>
+
+      <button class="ghost-btn danger" id="clearBtn" type="button" style="width:100%; margin-top:10px;">Clear All</button>
+
+      <p class="side-note">
+        Your data is saved inside this browser on this computer. Export sometimes, especially before clearing browser data.
+      </p>
+    </aside>
+
+    <main>
+      <section class="hero">
+        <div>
+          <h2>Spend smart. Survive semester.</h2>
+          <p>
+            Track daily expenses, watch monthly patterns, and see exactly where your student budget is leaking.
+          </p>
+        </div>
+        <div class="month-box">
+          <label for="monthPicker">Analytics Month</label>
+          <input id="monthPicker" type="month">
+          <label for="budget">Monthly Budget</label>
+          <input id="budget" type="number" min="0" step="100" value="8000">
+        </div>
+      </section>
+
+      <section class="metrics">
+        <div class="metric">
+          <span>Month Spend</span>
+          <strong id="totalSpend">INR 0</strong>
+          <small id="expenseCount">0 logged expenses</small>
+        </div>
+        <div class="metric">
+          <span>Budget Left</span>
+          <strong id="budgetLeft">INR 0</strong>
+          <small id="budgetMood">Still breathing</small>
+        </div>
+        <div class="metric">
+          <span>Daily Average</span>
+          <strong id="dailyAverage">INR 0</strong>
+          <small>Across tracked days</small>
+        </div>
+        <div class="metric">
+          <span>Top Category</span>
+          <strong id="topCategory">None</strong>
+          <small>Biggest slice this month</small>
+        </div>
+      </section>
+
+      <div class="insight" id="insight">Start logging today's tiny expenses. The quiet ones are usually the plot twist.</div>
+      <div class="budget-track" aria-label="Budget used">
+        <div class="budget-fill" id="budgetFill"></div>
+      </div>
+
+      <section class="charts">
+        <div class="panel">
+          <h3>Category Pie Chart</h3>
+          <canvas id="pieChart" width="640" height="360"></canvas>
+        </div>
+        <div class="panel">
+          <h3>Daily Spending Trend</h3>
+          <canvas id="trendChart" width="760" height="360"></canvas>
+        </div>
+      </section>
+
+      <section class="bottom-grid">
+        <div class="panel">
+          <h3>Category Scoreboard</h3>
+          <div id="scoreboard"></div>
+        </div>
+        <div class="panel">
+          <h3>Recent Expense Log</h3>
+          <div id="expenseLog"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "campus-cashbook-expenses";
+    const BUDGET_KEY = "campus-cashbook-budget";
+
+    const categories = {
+      Food: { color: "#ef476f" },
+      Transport: { color: "#118ab2" },
+      Books: { color: "#073b4c" },
+      Rent: { color: "#8d99ae" },
+      Entertainment: { color: "#ffd166" },
+      Health: { color: "#06d6a0" },
+      Shopping: { color: "#f77f00" },
+      Other: { color: "#8338ec" }
+    };
+
+    const form = document.querySelector("#expenseForm");
+    const dateInput = document.querySelector("#date");
+    const monthPicker = document.querySelector("#monthPicker");
+    const budgetInput = document.querySelector("#budget");
+    const pieCanvas = document.querySelector("#pieChart");
+    const trendCanvas = document.querySelector("#trendChart");
+
+    let expenses = loadExpenses();
+
+    function todayISO() {
+      return new Date().toISOString().slice(0, 10);
+    }
+
+    function currentMonth() {
+      return todayISO().slice(0, 7);
+    }
+
+    function money(value) {
+      return "INR " + Math.round(Number(value) || 0).toLocaleString("en-IN");
+    }
+
+    function makeId() {
+      return `${Date.now()}-${Math.random().toString(16).slice(2)}`;
+    }
+
+    function loadExpenses() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveExpenses() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(expenses));
+    }
+
+    function selectedMonthExpenses() {
+      return expenses.filter(expense => expense.date.slice(0, 7) === monthPicker.value);
+    }
+
+    function sumBy(items, key) {
+      return items.reduce((acc, item) => {
+        acc[item[key]] = (acc[item[key]] || 0) + Number(item.amount);
+        return acc;
+      }, {});
+    }
+
+    function groupDaily(items) {
+      return items.reduce((acc, item) => {
+        acc[item.date] = (acc[item.date] || 0) + Number(item.amount);
+        return acc;
+      }, {});
+    }
+
+    function sortedEntries(object) {
+      return Object.entries(object).sort((a, b) => b[1] - a[1]);
+    }
+
+    function clearCanvas(canvas) {
+      const ctx = canvas.getContext("2d");
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = "rgba(255, 255, 255, 0)";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      return ctx;
+    }
+
+    function drawEmpty(canvas, message) {
+      const ctx = clearCanvas(canvas);
+      ctx.fillStyle = "#607178";
+      ctx.font = "700 18px Segoe UI";
+      ctx.textAlign = "center";
+      ctx.fillText(message, canvas.width / 2, canvas.height / 2);
+    }
+
+    function drawPie(data) {
+      if (!data.length) {
+        drawEmpty(pieCanvas, "No category data yet");
+        return;
+      }
+
+      const ctx = clearCanvas(pieCanvas);
+      const total = data.reduce((sum, item) => sum + item[1], 0);
+      const radius = Math.min(pieCanvas.width, pieCanvas.height) * 0.31;
+      const cx = pieCanvas.width * 0.34;
+      const cy = pieCanvas.height * 0.52;
+      let start = -Math.PI / 2;
+
+      data.forEach(([name, amount]) => {
+        const slice = (amount / total) * Math.PI * 2;
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.arc(cx, cy, radius, start, start + slice);
+        ctx.closePath();
+        ctx.fillStyle = categories[name]?.color || categories.Other.color;
+        ctx.fill();
+        start += slice;
+      });
+
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = "#ffffff";
+      ctx.beginPath();
+      ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+      ctx.stroke();
+
+      ctx.textAlign = "left";
+      ctx.font = "700 14px Segoe UI";
+      data.forEach(([name, amount], index) => {
+        const x = pieCanvas.width * 0.68;
+        const y = 82 + index * 30;
+        ctx.fillStyle = categories[name]?.color || categories.Other.color;
+        ctx.fillRect(x, y - 11, 12, 12);
+        ctx.fillStyle = "#102027";
+        ctx.fillText(`${name} - ${Math.round((amount / total) * 100)}%`, x + 22, y);
+      });
+    }
+
+    function drawTrend(dailyEntries) {
+      if (!dailyEntries.length) {
+        drawEmpty(trendCanvas, "No daily trend yet");
+        return;
+      }
+
+      const ctx = clearCanvas(trendCanvas);
+      const pad = { top: 28, right: 26, bottom: 54, left: 62 };
+      const width = trendCanvas.width - pad.left - pad.right;
+      const height = trendCanvas.height - pad.top - pad.bottom;
+      const max = Math.max(...dailyEntries.map(item => item[1]), 1);
+
+      ctx.strokeStyle = "rgba(16, 32, 39, 0.13)";
+      ctx.lineWidth = 1;
+      for (let i = 0; i <= 4; i++) {
+        const y = pad.top + (height / 4) * i;
+        ctx.beginPath();
+        ctx.moveTo(pad.left, y);
+        ctx.lineTo(pad.left + width, y);
+        ctx.stroke();
+      }
+
+      const points = dailyEntries.map(([day, amount], index) => {
+        const x = pad.left + (dailyEntries.length === 1 ? width / 2 : (width / (dailyEntries.length - 1)) * index);
+        const y = pad.top + height - (amount / max) * height;
+        return { day, amount, x, y };
+      });
+
+      ctx.beginPath();
+      points.forEach((point, index) => {
+        if (index === 0) ctx.moveTo(point.x, point.y);
+        else ctx.lineTo(point.x, point.y);
+      });
+      ctx.strokeStyle = "#118ab2";
+      ctx.lineWidth = 4;
+      ctx.stroke();
+
+      ctx.lineTo(points[points.length - 1].x, pad.top + height);
+      ctx.lineTo(points[0].x, pad.top + height);
+      ctx.closePath();
+      ctx.fillStyle = "rgba(17, 138, 178, 0.14)";
+      ctx.fill();
+
+      points.forEach(point => {
+        ctx.beginPath();
+        ctx.arc(point.x, point.y, 5, 0, Math.PI * 2);
+        ctx.fillStyle = "#118ab2";
+        ctx.fill();
+      });
+
+      ctx.fillStyle = "#607178";
+      ctx.font = "700 12px Segoe UI";
+      ctx.textAlign = "center";
+      points.forEach((point, index) => {
+        if (index % Math.ceil(points.length / 6) === 0 || index === points.length - 1) {
+          ctx.fillText(point.day.slice(5), point.x, pad.top + height + 28);
+        }
+      });
+
+      ctx.textAlign = "right";
+      ctx.fillText(money(max), pad.left - 10, pad.top + 4);
+      ctx.fillText("INR 0", pad.left - 10, pad.top + height + 4);
+    }
+
+    function renderScoreboard(entries, total) {
+      const target = document.querySelector("#scoreboard");
+      if (!entries.length) {
+        target.innerHTML = '<div class="empty">Add expenses to build a category scoreboard.</div>';
+        return;
+      }
+
+      target.innerHTML = `
+        <table>
+          <thead><tr><th>Category</th><th>Total</th><th>Share</th></tr></thead>
+          <tbody>
+            ${entries.map(([name, amount]) => `
+              <tr>
+                <td><span class="category-pill"><span class="dot" style="background:${categories[name]?.color || categories.Other.color}"></span>${name}</span></td>
+                <td>${money(amount)}</td>
+                <td>${Math.round((amount / total) * 100)}%</td>
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>
+      `;
+    }
+
+    function renderExpenseLog(items) {
+      const target = document.querySelector("#expenseLog");
+      if (!items.length) {
+        target.innerHTML = '<div class="empty">No expenses for this month yet.</div>';
+        return;
+      }
+
+      const rows = [...items]
+        .sort((a, b) => b.date.localeCompare(a.date))
+        .map(item => `
+          <tr>
+            <td>${item.date}</td>
+            <td>${item.category}</td>
+            <td>${money(item.amount)}</td>
+            <td>${item.mode}</td>
+            <td>${item.note || "No note"}</td>
+            <td><button class="delete-btn" data-id="${item.id}">Delete</button></td>
+          </tr>
+        `)
+        .join("");
+
+      target.innerHTML = `
+        <table>
+          <thead><tr><th>Date</th><th>Category</th><th>Amount</th><th>Mode</th><th>Note</th><th></th></tr></thead>
+          <tbody>${rows}</tbody>
+        </table>
+      `;
+
+      target.querySelectorAll(".delete-btn").forEach(button => {
+        button.addEventListener("click", () => {
+          expenses = expenses.filter(item => item.id !== button.dataset.id);
+          saveExpenses();
+          render();
+        });
+      });
+    }
+
+    function buildInsight(items, total, budget, entries, dailyAverage) {
+      if (!items.length) {
+        return "Start logging today's tiny expenses. The quiet ones are usually the plot twist.";
+      }
+
+      const [topName, topAmount] = entries[0];
+      if (budget > 0 && total > budget) {
+        return `Budget alert: you are ${money(total - budget)} over. ${topName} is leading the story at ${money(topAmount)}.`;
+      }
+
+      if (budget > 0) {
+        return `You have ${money(budget - total)} left this month. Average daily spend is ${money(dailyAverage)}, with ${topName} on top.`;
+      }
+
+      return `${topName} is your biggest category at ${money(topAmount)}. Your average tracked day costs ${money(dailyAverage)}.`;
+    }
+
+    function render() {
+      const items = selectedMonthExpenses();
+      const budget = Number(budgetInput.value) || 0;
+      const total = items.reduce((sum, item) => sum + Number(item.amount), 0);
+      const categoryEntries = sortedEntries(sumBy(items, "category"));
+      const dailyEntries = Object.entries(groupDaily(items)).sort((a, b) => a[0].localeCompare(b[0]));
+      const dailyAverage = dailyEntries.length ? total / dailyEntries.length : 0;
+      const budgetLeft = budget - total;
+
+      document.querySelector("#totalSpend").textContent = money(total);
+      document.querySelector("#expenseCount").textContent = `${items.length} logged expense${items.length === 1 ? "" : "s"}`;
+      document.querySelector("#budgetLeft").textContent = money(budgetLeft);
+      document.querySelector("#budgetMood").textContent = budgetLeft >= 0 ? "Still breathing" : "Time to slow down";
+      document.querySelector("#dailyAverage").textContent = money(dailyAverage);
+      document.querySelector("#topCategory").textContent = categoryEntries[0]?.[0] || "None";
+      document.querySelector("#insight").textContent = buildInsight(items, total, budget, categoryEntries, dailyAverage);
+      document.querySelector("#budgetFill").style.width = budget > 0 ? `${Math.min((total / budget) * 100, 100)}%` : "0%";
+
+      renderScoreboard(categoryEntries, total);
+      renderExpenseLog(items);
+      drawPie(categoryEntries);
+      drawTrend(dailyEntries);
+    }
+
+    function exportCSV() {
+      const headers = ["date", "category", "amount", "mode", "note"];
+      const rows = expenses.map(item => headers.map(header => `"${String(item[header] || "").replaceAll('"', '""')}"`).join(","));
+      const csv = [headers.join(","), ...rows].join("\n");
+      const blob = new Blob([csv], { type: "text/csv" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = `campus-cashbook-${todayISO()}.csv`;
+      link.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function parseCSV(text) {
+      const lines = text.trim().split(/\r?\n/);
+      const headers = lines.shift().split(",").map(value => value.replaceAll('"', "").trim());
+      return lines.map(line => {
+        const values = line.match(/("([^"]|"")*"|[^,]+)/g) || [];
+        const record = {};
+        headers.forEach((header, index) => {
+          record[header] = (values[index] || "").replace(/^"|"$/g, "").replaceAll('""', '"');
+        });
+        return {
+          id: makeId(),
+          date: record.date || todayISO(),
+          category: categories[record.category] ? record.category : "Other",
+          amount: Number(record.amount) || 0,
+          mode: record.mode || "UPI",
+          note: record.note || ""
+        };
+      }).filter(item => item.amount > 0);
+    }
+
+    form.addEventListener("submit", event => {
+      event.preventDefault();
+      const amount = Number(document.querySelector("#amount").value);
+      if (amount <= 0) return;
+
+      expenses.push({
+        id: makeId(),
+        date: dateInput.value,
+        category: document.querySelector("#category").value,
+        amount,
+        mode: document.querySelector("#mode").value,
+        note: document.querySelector("#note").value.trim()
+      });
+
+      saveExpenses();
+      form.reset();
+      dateInput.value = todayISO();
+      render();
+    });
+
+    budgetInput.addEventListener("input", () => {
+      localStorage.setItem(BUDGET_KEY, budgetInput.value);
+      render();
+    });
+
+    monthPicker.addEventListener("change", render);
+    document.querySelector("#exportBtn").addEventListener("click", exportCSV);
+
+    document.querySelector("#clearBtn").addEventListener("click", () => {
+      if (confirm("Clear all saved expenses from this browser?")) {
+        expenses = [];
+        saveExpenses();
+        render();
+      }
+    });
+
+    document.querySelector("#importFile").addEventListener("change", event => {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const imported = file.name.endsWith(".json")
+            ? JSON.parse(reader.result)
+            : parseCSV(reader.result);
+          expenses = [...expenses, ...imported.map(item => ({ ...item, id: item.id || makeId() }))];
+          saveExpenses();
+          render();
+        } catch {
+          alert("Could not import this file.");
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = "";
+    });
+
+    dateInput.value = todayISO();
+    monthPicker.value = currentMonth();
+    budgetInput.value = localStorage.getItem(BUDGET_KEY) || "8000";
+    render();
+  </script>
+</body>
+</html>
