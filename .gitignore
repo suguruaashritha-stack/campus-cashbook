@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+.venv/
+venv/
+env/
+
+*.log
+streamlit-*.log
+
+.streamlit/secrets.toml
+student_expenses.csv
+

@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Campus Cashbook Poster</title>
+  <style>
+    :root {
+      --ink: #102027;
+      --muted: #53666e;
+      --paper: #fffdf6;
+      --line: #d9ded8;
+      --green: #06d6a0;
+      --blue: #118ab2;
+      --pink: #ef476f;
+      --yellow: #ffd166;
+      --orange: #f77f00;
+      --purple: #8338ec;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: #dde7e2;
+      color: var(--ink);
+    }
+
+    .poster {
+      width: min(1180px, calc(100vw - 24px));
+      margin: 18px auto;
+      background:
+        linear-gradient(90deg, rgba(17, 138, 178, 0.08) 1px, transparent 1px),
+        linear-gradient(rgba(17, 138, 178, 0.08) 1px, transparent 1px),
+        var(--paper);
+      background-size: 28px 28px;
+      border: 10px solid #102027;
+      border-radius: 8px;
+      padding: 28px;
+      min-height: 1620px;
+      box-shadow: 0 22px 70px rgba(16, 32, 39, 0.22);
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr 260px;
+      gap: 22px;
+      align-items: stretch;
+      border-bottom: 5px solid var(--ink);
+      padding-bottom: 22px;
+      margin-bottom: 22px;
+    }
+
+    .title-block {
+      background: var(--ink);
+      color: #ffffff;
+      border-radius: 8px;
+      padding: 28px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .title-block::after {
+      content: "";
+      position: absolute;
+      width: 210px;
+      height: 210px;
+      border-radius: 50%;
+      right: -70px;
+      top: -70px;
+      background: var(--green);
+      opacity: 0.9;
+    }
+
+    .eyebrow {
+      text-transform: uppercase;
+      letter-spacing: 0.12rem;
+      font-weight: 800;
+      color: var(--yellow);
+      margin: 0 0 12px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 66px;
+      line-height: 0.92;
+      letter-spacing: 0;
+      max-width: 760px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .tagline {
+      margin: 18px 0 0;
+      font-size: 22px;
+      line-height: 1.35;
+      max-width: 760px;
+      color: #eaf5f0;
+      position: relative;
+      z-index: 1;
+    }
+
+    .badge-stack {
+      display: grid;
+      gap: 12px;
+    }
+
+    .badge {
+      border-radius: 8px;
+      padding: 18px;
+      color: #ffffff;
+      min-height: 116px;
+      display: grid;
+      align-content: center;
+    }
+
+    .badge strong {
+      font-size: 30px;
+      line-height: 1;
+    }
+
+    .badge span {
+      margin-top: 7px;
+      font-weight: 700;
+      font-size: 15px;
+    }
+
+    .badge.green {
+      background: var(--green);
+      color: var(--ink);
+    }
+
+    .badge.blue {
+      background: var(--blue);
+    }
+
+    .badge.pink {
+      background: var(--pink);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+
+    .wide-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.92);
+      border: 3px solid var(--ink);
+      border-radius: 8px;
+      padding: 18px;
+      box-shadow: 8px 8px 0 rgba(16, 32, 39, 0.12);
+    }
+
+    .card h2 {
+      margin: 0 0 12px;
+      font-size: 25px;
+      border-bottom: 3px solid var(--line);
+      padding-bottom: 8px;
+    }
+
+    .card p,
+    .card li {
+      color: var(--muted);
+      font-size: 17px;
+      line-height: 1.45;
+    }
+
+    .card p {
+      margin: 0;
+    }
+
+    ul {
+      margin: 0;
+      padding-left: 20px;
+    }
+
+    li {
+      margin-bottom: 7px;
+    }
+
+    .feature-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      padding: 0;
+      list-style: none;
+    }
+
+    .feature-list li {
+      margin: 0;
+      background: #eef7f3;
+      border-left: 7px solid var(--green);
+      border-radius: 8px;
+      padding: 10px;
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    .flow {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+    }
+
+    .step {
+      background: #ffffff;
+      border: 3px solid var(--ink);
+      border-radius: 8px;
+      padding: 12px;
+      text-align: center;
+      min-height: 118px;
+    }
+
+    .step b {
+      display: block;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--yellow);
+      margin: 0 auto 8px;
+      line-height: 38px;
+      font-size: 20px;
+    }
+
+    .step span {
+      display: block;
+      font-size: 15px;
+      line-height: 1.25;
+      font-weight: 800;
+    }
+
+    .visuals {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .pie {
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      background: conic-gradient(
+        var(--pink) 0 32%,
+        var(--blue) 32% 52%,
+        var(--yellow) 52% 68%,
+        var(--green) 68% 84%,
+        var(--purple) 84% 100%
+      );
+      border: 8px solid #ffffff;
+      box-shadow: 0 0 0 4px var(--ink);
+      margin: auto;
+    }
+
+    .bar-chart {
+      display: grid;
+      gap: 10px;
+    }
+
+    .bar-row {
+      display: grid;
+      grid-template-columns: 120px 1fr 70px;
+      gap: 10px;
+      align-items: center;
+      font-weight: 800;
+    }
+
+    .bar-track {
+      height: 22px;
+      background: #e8efeb;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 2px solid var(--ink);
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 15px;
+    }
+
+    th,
+    td {
+      border: 2px solid var(--ink);
+      padding: 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--ink);
+      color: #ffffff;
+    }
+
+    td {
+      background: rgba(255, 255, 255, 0.86);
+      color: var(--muted);
+      line-height: 1.35;
+    }
+
+    .sdg-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .sdg {
+      min-height: 150px;
+      color: #ffffff;
+      border-radius: 8px;
+      padding: 16px;
+      display: grid;
+      align-content: space-between;
+      border: 3px solid var(--ink);
+    }
+
+    .sdg strong {
+      font-size: 44px;
+    }
+
+    .sdg span {
+      font-size: 18px;
+      font-weight: 900;
+      line-height: 1.15;
+    }
+
+    .sdg small {
+      font-size: 14px;
+      line-height: 1.35;
+      opacity: 0.95;
+    }
+
+    .sdg.s4 {
+      background: #c5192d;
+    }
+
+    .sdg.s8 {
+      background: #8f1838;
+    }
+
+    .sdg.s12 {
+      background: #bf8b2e;
+    }
+
+    .footer {
+      margin-top: 22px;
+      background: var(--ink);
+      color: #ffffff;
+      border-radius: 8px;
+      padding: 18px 22px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .footer strong {
+      font-size: 23px;
+    }
+
+    .footer span {
+      color: #d7e6df;
+      font-size: 16px;
+    }
+
+    .qr-box {
+      width: 112px;
+      height: 112px;
+      background:
+        linear-gradient(90deg, #fff 14px, transparent 14px) 0 0 / 28px 28px,
+        linear-gradient(#fff 14px, transparent 14px) 0 0 / 28px 28px,
+        #102027;
+      border: 6px solid #ffffff;
+      border-radius: 8px;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+      }
+
+      .poster {
+        width: 100%;
+        min-height: auto;
+        margin: 0;
+        box-shadow: none;
+        border-radius: 0;
+      }
+
+      @page {
+        size: A3 portrait;
+        margin: 8mm;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="poster">
+    <section class="hero">
+      <div class="title-block">
+        <p class="eyebrow">Student Expense Tracker</p>
+        <h1>Campus Cashbook</h1>
+        <p class="tagline">A simple, creative tool to track daily expenses, analyze monthly spending, and build better money habits.</p>
+      </div>
+      <div class="badge-stack">
+        <div class="badge green">
+          <strong>HTML</strong>
+          <span>Open anytime in browser</span>
+        </div>
+        <div class="badge blue">
+          <strong>Python</strong>
+          <span>Streamlit analytics version</span>
+        </div>
+        <div class="badge pink">
+          <strong>Charts</strong>
+          <span>Pie chart and trends</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid">
+      <div class="card">
+        <h2>Problem</h2>
+        <p>Students spend small amounts every day on food, transport, books, printing, rent, and entertainment. Without tracking, it becomes difficult to know where money is going.</p>
+      </div>
+      <div class="card">
+        <h2>Solution</h2>
+        <p>Campus Cashbook records expenses and converts them into monthly insights, budget status, category totals, and spending trends.</p>
+      </div>
+      <div class="card">
+        <h2>Objective</h2>
+        <p>To create a user-friendly expense tracker that improves financial awareness and supports responsible spending among students.</p>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Key Features</h2>
+      <ul class="feature-list">
+        <li>Daily expense entry</li>
+        <li>Monthly budget tracking</li>
+        <li>Category-wise analysis</li>
+        <li>Pie chart visualization</li>
+        <li>Daily spending trend</li>
+        <li>Recent expense history</li>
+        <li>CSV export and import</li>
+        <li>Offline browser storage</li>
+      </ul>
+    </section>
+
+    <section class="wide-grid">
+      <div class="card">
+        <h2>Working Flow</h2>
+        <div class="flow">
+          <div class="step"><b>1</b><span>Enter expense details</span></div>
+          <div class="step"><b>2</b><span>Save in browser or CSV</span></div>
+          <div class="step"><b>3</b><span>Group by month and category</span></div>
+          <div class="step"><b>4</b><span>Generate analytics</span></div>
+          <div class="step"><b>5</b><span>Show charts and insights</span></div>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Technology Used</h2>
+        <ul>
+          <li><b>HTML, CSS, JavaScript:</b> Offline browser version</li>
+          <li><b>localStorage:</b> Saves data on the same browser</li>
+          <li><b>Streamlit:</b> Python web app interface</li>
+          <li><b>Pandas:</b> Data handling and monthly analytics</li>
+          <li><b>Matplotlib:</b> Pie charts and trend graphs</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Sample Analytics View</h2>
+      <div class="visuals">
+        <div class="pie" aria-label="Sample pie chart"></div>
+        <div class="bar-chart">
+          <div class="bar-row">
+            <span>Food</span>
+            <div class="bar-track"><div class="bar-fill" style="width:84%; background:var(--pink);"></div></div>
+            <span>42%</span>
+          </div>
+          <div class="bar-row">
+            <span>Transport</span>
+            <div class="bar-track"><div class="bar-fill" style="width:58%; background:var(--blue);"></div></div>
+            <span>29%</span>
+          </div>
+          <div class="bar-row">
+            <span>Books</span>
+            <div class="bar-track"><div class="bar-fill" style="width:34%; background:var(--yellow);"></div></div>
+            <span>17%</span>
+          </div>
+          <div class="bar-row">
+            <span>Other</span>
+            <div class="bar-track"><div class="bar-fill" style="width:24%; background:var(--green);"></div></div>
+            <span>12%</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wide-grid">
+      <div class="card">
+        <h2>CO-PO Mapping</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Course Outcome</th>
+              <th>Mapped Program Outcome</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>CO1: Apply programming concepts to build a real-world application.</td>
+              <td>PO1: Engineering knowledge / computational thinking</td>
+            </tr>
+            <tr>
+              <td>CO2: Analyze expense data using categories, dates, and budgets.</td>
+              <td>PO2: Problem analysis</td>
+            </tr>
+            <tr>
+              <td>CO3: Design a user-friendly interface for student finance tracking.</td>
+              <td>PO3: Design and development of solutions</td>
+            </tr>
+            <tr>
+              <td>CO4: Use charts to communicate spending patterns clearly.</td>
+              <td>PO5: Modern tool usage</td>
+            </tr>
+            <tr>
+              <td>CO5: Promote responsible financial behavior through technology.</td>
+              <td>PO6: Society and responsibility</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <h2>Expected Output</h2>
+        <ul>
+          <li>Students can record daily expenses easily.</li>
+          <li>The app calculates total monthly spending.</li>
+          <li>The dashboard shows budget left and daily average.</li>
+          <li>Pie chart displays category-wise spending.</li>
+          <li>Trend chart shows spending behavior over time.</li>
+          <li>CSV export helps keep a backup of records.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>SDG Alignment</h2>
+      <div class="sdg-row">
+        <div class="sdg s4">
+          <strong>4</strong>
+          <span>Quality Education</span>
+          <small>Improves financial literacy and supports practical learning through a student-focused digital tool.</small>
+        </div>
+        <div class="sdg s8">
+          <strong>8</strong>
+          <span>Decent Work and Economic Growth</span>
+          <small>Encourages basic money management, budgeting habits, and financial responsibility.</small>
+        </div>
+        <div class="sdg s12">
+          <strong>12</strong>
+          <span>Responsible Consumption</span>
+          <small>Helps students understand spending patterns and reduce unnecessary expenses.</small>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid">
+      <div class="card">
+        <h2>Categories</h2>
+        <ul>
+          <li>Food</li>
+          <li>Transport</li>
+          <li>Books</li>
+          <li>Rent</li>
+          <li>Entertainment</li>
+          <li>Health and Shopping</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h2>Benefits</h2>
+        <ul>
+          <li>Easy to use</li>
+          <li>Works offline</li>
+          <li>No login required</li>
+          <li>Visual spending insights</li>
+          <li>Useful for monthly planning</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h2>Conclusion</h2>
+        <p>Campus Cashbook helps students convert daily spending into useful insights. It supports better budgeting, responsible consumption, and smarter financial decisions.</p>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div>
+        <strong>Campus Cashbook: Track. Analyze. Improve.</strong><br>
+        <span>Project Type: Student Expense Tracker | Tools: HTML, CSS, JavaScript, Streamlit, Pandas, Matplotlib</span>
+      </div>
+      <div class="qr-box" title="Placeholder for project QR code"></div>
+    </footer>
+  </main>
+</body>
+</html>
